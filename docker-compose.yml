@@ -1,0 +1,9 @@
+services:
+  backoffice:
+    build: .
+    ports:
+      - "${BO_PORT:-8080}:80"
+    environment:
+      BOT_API_URL: ${BOT_API_URL:-http://161.132.48.67:3002}
+      NGINX_ENVSUBST_FILTER: '^BOT_API_URL$'
+    restart: unless-stopped
